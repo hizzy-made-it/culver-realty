@@ -50,6 +50,35 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+# ---------------------------------------------------------------- canonical host + legacy URLs
+# The bare domain must 301 every path (not just "/") to the same path on www, and URLs left
+# over from the old Wix site (still in Google's index) should land on their current pages.
+from urllib.parse import urlsplit as _urlsplit  # noqa: E402
+
+from fastapi.responses import RedirectResponse as _Redirect  # noqa: E402
+
+_CANONICAL = _urlsplit(os.environ.get("SITE_URL", "https://www.culverrealtygroup.com"))
+_CANONICAL_HOST = (_CANONICAL.hostname or "").lower()
+_APEX_HOST = _CANONICAL_HOST[4:] if _CANONICAL_HOST.startswith("www.") else ""
+
+
+@app.middleware("http")
+async def canonical_host_and_legacy_redirects(request: Request, call_next):
+    host = (request.headers.get("host") or "").split(":")[0].lower()
+    path = request.url.path
+    target = None
+    if path.lower().startswith("/pluginappobj/"):
+        target = "/rentals"  # old Wix tenant-application PDF
+    elif path.lower().endswith(".html") and path not in ("/index.html",):
+        target = "/listings"  # old Wix property pages (e.g. /3124-john-anderson-drive.html)
+    if _APEX_HOST and host == _APEX_HOST:
+        dest = (target or path) + (("?" + request.url.query) if request.url.query and not target else "")
+        return _Redirect(f"{_CANONICAL.scheme}://{_CANONICAL_HOST}{dest}", status_code=301)
+    if target:
+        return _Redirect(target, status_code=301)
+    return await call_next(request)
+
+
 db = make_store()
 sync = ListingSync(db)
 UPLOADS = ROOT / "uploads"
