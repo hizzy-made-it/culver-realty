@@ -512,10 +512,24 @@ async def sync_now(dry_run: bool = False, user=Depends(current_user)):
     return {"started": True, "dry_run": dry_run}
 
 
+# One-time listing maintenance. Keep a completion record so a later staff
+# republish is not undone by a restart.
+async def _unpublish_december_rentals():
+    change_id = "culver-rentals-2026-12-02"
+    if await db.get("maintenance_migrations", change_id):
+        return
+    for slug in ("2-birchwood-trl-ormond-beach", "1255-riverbreeze-blvd-ormond-beach"):
+        listing = await db.find_one("properties", {"slug": slug, "listing_type": "rent"})
+        if listing and listing.get("status") != "draft":
+            await db.update("properties", listing["id"], {"status": "draft", "updated_at": now_iso()})
+    await db.insert("maintenance_migrations", {"id": change_id, "applied_at": now_iso()})
+
+
 # ---------------------------------------------------------------- startup
 @app.on_event("startup")
 async def _startup():
     await seed_if_empty(db, ROOT / "seed" / "properties.json")
+    await _unpublish_december_rentals()
     if sync_enabled():
         app.state.sync_task = asyncio.create_task(sync.scheduler())
 
