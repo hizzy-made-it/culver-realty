@@ -15,7 +15,7 @@ export default function Investors() {
     return (
         <Page>
             <Seo
-                title="Investment Properties & Management in Volusia & Flagler | Culver Realty"
+                title="Investment Properties in Volusia & Flagler | Culver Realty"
                 description="Investment property acquisition and hands-on property management under one roof in Ormond Beach, Daytona Beach, and Flagler County."
             />
             <PageHero

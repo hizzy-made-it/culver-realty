@@ -25,8 +25,8 @@ export default function Faq() {
     return (
         <Page>
             <Seo
-                title="Frequently Asked Questions | Culver Realty & Property Management"
-                description="Answers about service areas, property management, leasing, rent payments, maintenance, home valuations, and Home Away home watch from Culver Realty in Ormond Beach, FL."
+                title="Real Estate & Property Management FAQ | Culver Realty"
+                description="Answers on service areas, property management, leasing, rent payments, maintenance, home valuations and Home Away home watch from Culver Realty, Ormond Beach."
                 jsonLd={FAQ_LD}
             />
             <PageHero

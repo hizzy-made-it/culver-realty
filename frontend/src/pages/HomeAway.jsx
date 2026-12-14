@@ -3,6 +3,9 @@ import { Page, Reveal, StaggerGroup, StaggerItem } from "../components/motion";
 import Seo from "../components/site/Seo";
 import PageHero from "../components/site/PageHero";
 import InquiryForm from "../components/site/InquiryForm";
+import { Link } from "react-router-dom";
+import FaqList from "../components/site/FaqList";
+import HOME_AWAY_FAQS from "../content/home-away-faqs.json";
 import { BRAND } from "../lib/site";
 
 const FEATURES = [
@@ -32,8 +35,8 @@ export default function HomeAway() {
     return (
         <Page>
             <Seo
-                title="Home Away — Home Watch & Care for 2nd Homeowners | Culver Realty, Ormond Beach"
-                description="Home inspection and home watch services in Volusia & Flagler Counties for second homeowners, snowbirds, and travelers. Weekly inspections and customizable plans. Call 386.414.3445."
+                title="Home Watch for Second Homes in Ormond Beach | Culver Realty"
+                description="Home Away home watch for second homeowners, snowbirds and travelers in Volusia & Flagler Counties: weekly inspections and customizable plans. Call 386.414.3445."
             />
             <PageHero
                 eyebrow="Home Away by Culver Realty"
@@ -72,7 +75,15 @@ export default function HomeAway() {
                         </StaggerItem>
                     ))}
                 </StaggerGroup>
+                <p className="text-sm text-slate-600 mt-10">
+                    Renting the home out instead?{" "}
+                    <Link to="/management" className="text-navy font-semibold underline underline-offset-4" data-testid="home-away-management-link">
+                        See our property management
+                    </Link>
+                </p>
             </section>
+
+            <FaqList heading="Home Away questions" faqs={HOME_AWAY_FAQS} testid="home-away-faq" />
 
             <section className="bg-sand-200 py-16 md:py-24">
                 <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
