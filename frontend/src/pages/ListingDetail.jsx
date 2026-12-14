@@ -9,6 +9,11 @@ import InquiryForm from "../components/site/InquiryForm";
 import ListingCard from "../components/site/ListingCard";
 import Seo from "../components/site/Seo";
 
+// Same display heuristics as backend/seo.py (titles <= 60, descriptions <= 160, whole sentences only).
+const fitTitle = (base) => (`${base} | Culver Realty`.length <= 60 ? `${base} | Culver Realty` : base);
+const fitDescription = (sentences) =>
+    sentences.filter(Boolean).reduce((out, x, i) => (i === 0 ? x : (out + " " + x).length <= 160 ? out + " " + x : out), "");
+
 export default function ListingDetail() {
     const { slug } = useParams();
     const [data, setData] = useState(null);
@@ -81,8 +86,12 @@ export default function ListingDetail() {
     return (
         <Page>
             <Seo
-                title={`${p.address}, ${p.city} FL — ${fmtPrice(p.price, p.listing_type)} | Culver Realty`}
-                description={`${statusLabel(p)}: ${p.address}, ${p.city}, FL. ${p.beds ?? ""} bed / ${p.baths ?? ""} bath${p.sqft ? `, ${fmtSqft(p.sqft)} sqft` : ""}. Listed by Culver Realty & Property Management, Ormond Beach.`}
+                title={fitTitle(`${p.address}, ${p.city} FL — ${fmtPrice(p.price, p.listing_type)}`)}
+                description={fitDescription([
+                    `${statusLabel(p)}: ${p.address}, ${p.city}, FL.`,
+                    `${p.beds ?? ""} bed / ${p.baths ?? ""} bath${p.sqft ? `, ${fmtSqft(p.sqft)} sqft` : ""}.`,
+                    "Listed by Culver Realty & Property Management, Ormond Beach.",
+                ])}
                 jsonLd={jsonLd}
             />
             <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 pt-6" data-testid="listing-detail">

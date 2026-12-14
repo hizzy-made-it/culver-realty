@@ -125,7 +125,7 @@ PAGES = {
     },
     "/buyers": {
         "title": "Buy a Home in Ormond Beach & Volusia County | Culver Realty",
-        "description": "First-home and move-up buyers in Volusia and Flagler Counties trust Culver Realty & Property Management for local expertise and honest guidance. Call 386.414.3445.",
+        "description": "First-home and move-up buyers in Volusia and Flagler Counties trust Culver Realty for local expertise and honest guidance. Call 386.414.3445.",
         "h1": "Find your place on the coast — with someone who lives here",
         "crumb": "Buyers",
         "intro": ["We like to consider ourselves experts in the areas we serve — because we live here, shop here, and have fun here. Whether it's your first home or your forever home, we understand the unique needs that come with what could be the largest purchase of your life."],
@@ -147,7 +147,7 @@ PAGES = {
         "service": ("Home selling & listing services", "Real estate listing agent"),
     },
     "/investors": {
-        "title": "Investment Properties & Management in Volusia & Flagler | Culver Realty",
+        "title": "Investment Properties in Volusia & Flagler | Culver Realty",
         "description": "Investment property acquisition and hands-on property management under one roof in Ormond Beach, Daytona Beach, and Flagler County.",
         "h1": "Investment properties and management, under one roof",
         "crumb": "Investors",
@@ -170,8 +170,8 @@ PAGES = {
         "service": ("Residential rental leasing", "Rental housing"),
     },
     "/home-away": {
-        "title": "Home Away — Home Watch & Care for 2nd Homeowners | Culver Realty, Ormond Beach",
-        "description": "Home inspection and home watch services in Volusia & Flagler Counties for second homeowners, snowbirds, and travelers. Weekly inspections and customizable plans. Call 386.414.3445.",
+        "title": "Home Watch for Second Homes in Ormond Beach | Culver Realty",
+        "description": "Home Away home watch for second homeowners, snowbirds and travelers in Volusia & Flagler Counties: weekly inspections and customizable plans. Call 386.414.3445.",
         "h1": "Peace of mind while you're away",
         "crumb": "Home Away",
         "intro": ["Second homeowners, snowbirds, and travelers — discover peace of mind with Culver Realty's Home Away care. Our home inspection services ensure your property remains secure and well-maintained while you're away."],
@@ -182,6 +182,10 @@ PAGES = {
             ("Volusia & Flagler focus", "A local team that knows the coast — the weather, the vendors, and the neighborhoods — caring for your home as if it were our own."),
         ],
         "service": ("Home watch & home inspection for second homes", "Home watch service"),
+        "extra_links": [("Renting the home out instead? See our property management", "/management")],
+        # Visible Q&A only. No FAQPage JSON-LD: FAQ rich results were retired in May 2026.
+        "faq_schema": False,
+        "faq_heading": "Home Away questions",
     },
     "/about": {
         "title": "About Culver Realty & Property Management | Ormond Beach, FL",
@@ -205,8 +209,8 @@ PAGES = {
         "team": True,
     },
     "/faq": {
-        "title": "Frequently Asked Questions | Culver Realty & Property Management",
-        "description": "Answers about service areas, property management, leasing, rent payments, maintenance, home valuations, and Home Away home watch from Culver Realty in Ormond Beach, FL.",
+        "title": "Real Estate & Property Management FAQ | Culver Realty",
+        "description": "Answers on service areas, property management, leasing, rent payments, maintenance, home valuations and Home Away home watch from Culver Realty, Ormond Beach.",
         "h1": "Frequently asked questions",
         "crumb": "FAQ",
         "intro": ["Straight answers for tenants, owners, buyers, and sellers. Anything else — we're one call away."],
@@ -253,6 +257,7 @@ def load_faqs() -> list:
 
 
 FAQS = load_faqs()
+PAGES["/home-away"]["faqs"] = load_content("home-away-faqs.json", [])
 
 # Property management hub + city pages. Copy is shared with the React pages
 # (frontend/src/content/management.json and cities.json) so the snapshot matches the app.
@@ -401,6 +406,36 @@ def page_faq_ld(canonical: str, faqs: list) -> dict:
     return {"@type": "FAQPage", "@id": canonical + "#faq", "url": canonical, "isPartOf": {"@id": SITE_ID},
             "mainEntity": [{"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}}
                            for f in faqs]}
+
+
+TITLE_MAX = 60   # display heuristic (claude-seo seo-page: 30-60 chars), not a Google limit
+DESC_MAX = 160   # display heuristic (claude-seo seo-page: 120-160 chars)
+
+
+def fit_title(base: str, brand: str) -> str:
+    """Keep the brand suffix only when the full title still fits TITLE_MAX."""
+    full = f"{base} | {brand}"
+    return full if len(full) <= TITLE_MAX else base
+
+
+def fit_description(sentences: list) -> str:
+    """Join whole sentences in order while the result fits DESC_MAX (never clips mid-sentence).
+    The first sentence is always kept, trimmed at a word boundary only if it alone is too long.
+    An item may be a tuple of alternatives (longest first); the first one that fits is used."""
+    parts = [x if isinstance(x, tuple) else (x,) for x in sentences if x]
+    parts = [tuple(y.strip() for y in x if y and y.strip()) for x in parts]
+    parts = [x for x in parts if x]
+    if not parts:
+        return ""
+    out = parts[0][0]
+    if len(out) > DESC_MAX:
+        return out[:DESC_MAX].rsplit(" ", 1)[0].rstrip(",;:") + "."
+    for alts in parts[1:]:
+        for x in alts:
+            if len(out) + 1 + len(x) <= DESC_MAX:
+                out = f"{out} {x}"
+                break
+    return out
 
 
 def listing_summary(p: dict) -> str:
@@ -580,6 +615,8 @@ def page_body(path: str, page: dict, props: list) -> str:
         h, links = page["links"]
         out.append(f"<section><h2>{e(h)}</h2><ul>" + "".join(f'<li><a href="{e(u)}">{e(n)}</a></li>' for n, u in links) + "</ul>"
                    + "".join(f'<p><a href="{e(u)}">{e(n)}</a></p>' for n, u in page.get("extra_links", [])) + "</section>")
+    if page.get("extra_links") and not page.get("links"):
+        out.append("<section>" + "".join(f'<p><a href="{e(u)}">{e(n)}</a></p>' for n, u in page["extra_links"]) + "</section>")
     if page.get("faqs"):
         out.append(f'<section id="faq"><h2>{e(page.get("faq_heading", "Frequently asked questions"))}</h2><dl>'
                    + "".join(f"<dt><h3>{e(f['q'])}</h3></dt><dd><p>{e(f['a'])}</p></dd>" for f in page["faqs"]) + "</dl></section>")
@@ -673,7 +710,7 @@ async def render(path: str, template: str, db) -> tuple[str, int, dict]:
             nodes.append({"@type": "Service", "@id": canonical + "#service", "name": name, "serviceType": stype,
                           "description": page["description"], "provider": {"@id": ORG_ID}, "url": canonical,
                           "areaServed": [{"@type": t, "name": n} for t, n in page.get("area") or AREAS]})
-        if page.get("faqs"):
+        if page.get("faqs") and page.get("faq_schema", True):
             nodes.append(page_faq_ld(canonical, page["faqs"]))
             wp["mainEntity"] = {"@id": canonical + "#faq"}
         if page.get("faq"):
@@ -696,12 +733,16 @@ async def render(path: str, template: str, db) -> tuple[str, int, dict]:
         if p and public_listing(p):
             canonical = absu(path)
             price = fmt_price(p)
-            title = f'{p["address"]}, {p["city"]} FL{" — " + price if price else ""} | {BRAND["short"]}'
+            title = fit_title(f'{p["address"]}, {p["city"]} FL{" — " + price if price else ""}', BRAND["short"])
             bits = [f'{num(p.get("beds"))} bed' if p.get("beds") is not None else "",
                     f'{num(p.get("baths"))} bath' if p.get("baths") is not None else "",
                     f'{float(p["sqft"]):,.0f} sqft' if p.get("sqft") else ""]
-            description = (f'{status_label(p)}: {full_address(p)}. {" / ".join(b for b in bits if b)}. '
-                           f'{(p.get("title") or "").rstrip(".")}. Culver Realty & Property Management, Ormond Beach.').replace(" . ", " ").replace("..", ".")
+            spec = " / ".join(b for b in bits if b)
+            headline = (p.get("title") or "").strip().rstrip(".")
+            description = fit_description([f'{status_label(p)}: {full_address(p)}.', f"{spec}." if spec else "",
+                                           f"{headline}." if headline else "",
+                                           ("Culver Realty & Property Management, Ormond Beach.",
+                                            "Culver Realty, Ormond Beach.")])
             similar = [x for x in props if x.get("status") == "live" and x.get("listing_type") == p.get("listing_type") and x["id"] != p["id"]][:3]
             parent = ("Rental Listings", "/rentals") if p.get("listing_type") == "rent" else ("Sale Listings", "/listings")
             nodes = [org_ld(), website_ld(),
