@@ -86,7 +86,7 @@ export default function Listings() {
     return (
         <Page>
             <Seo
-                title="Homes for Sale in Ormond Beach, Daytona & Flagler | Culver Realty"
+                title="Homes for Sale in Ormond Beach & Flagler | Culver Realty"
                 description="Browse homes for sale and recently sold properties in Ormond Beach, Daytona Beach, Volusia and Flagler Counties with Culver Realty & Property Management."
             />
             <PageHero

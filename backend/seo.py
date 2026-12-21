@@ -95,7 +95,7 @@ TEAM = [
 # path -> page definition. Copy mirrors the React pages.
 PAGES = {
     "/": {
-        "title": "Culver Realty & Property Management | Ormond Beach Real Estate",
+        "title": "Culver Realty & Property Management | Ormond Beach, FL",
         "description": "Residential sales, rentals, and hands-on property management serving Volusia and Flagler Counties with a specialty in Ormond Beach. Call 386.414.3445.",
         "h1": "Culver Realty & Property Management in Ormond Beach & Daytona Beach",
         "subhead": "Done with integrity.",
@@ -116,7 +116,7 @@ PAGES = {
         "priority": "1.0",
     },
     "/listings": {
-        "title": "Homes for Sale in Ormond Beach, Daytona & Flagler | Culver Realty",
+        "title": "Homes for Sale in Ormond Beach & Flagler | Culver Realty",
         "description": "Browse homes for sale and recently sold properties in Ormond Beach, Daytona Beach, Volusia and Flagler Counties with Culver Realty & Property Management.",
         "h1": "Homes for sale in Volusia and Flagler Counties",
         "crumb": "Sale Listings",
@@ -132,7 +132,7 @@ PAGES = {
         "service": ("Home buyer representation", "Real estate buyer's agent"),
     },
     "/sellers": {
-        "title": "Sell Your Home in Ormond Beach & Volusia County | Culver Realty",
+        "title": "Sell Your Home in Ormond Beach & Volusia | Culver Realty",
         "description": "Pricing, marketing, negotiation, and seamless closings across Volusia and Flagler Counties. Request a home valuation from Culver Realty & Property Management.",
         "h1": "Selling well is a craft. We treat it that way.",
         "crumb": "Sellers",
@@ -161,13 +161,18 @@ PAGES = {
     },
     "/management": {},  # filled from frontend/src/content/management.json below
     "/rentals": {
-        "title": "Exclusive Rentals in Ormond Beach & Volusia County | Culver Realty",
+        "title": "Rentals in Ormond Beach & Volusia County | Culver Realty",
         "description": "Find your perfect rental home in Volusia and Flagler Counties. Exclusive rentals professionally managed by Culver Realty & Property Management.",
         "h1": "Find your perfect rental home today",
         "crumb": "Rental Listings",
         "intro": ["Culver Realty & Property Management specializes in helping you find rental homes in beautiful Volusia and Flagler Counties. Our dedicated team ensures a seamless rental process, with a variety of homes to suit your lifestyle and budget. Our rentals move quickly."],
         "listings": [{"listing_type": "rent", "status": "live", "heading": "Available rentals"}],
         "service": ("Residential rental leasing", "Rental housing"),
+        "local": ("Renting with Culver Realty & Property Management", ["Culver Realty & Property Management helps people find rental homes in Volusia and Flagler Counties, including Ormond Beach and Daytona Beach. We are a full-service real estate brokerage and property management company based in Ormond Beach, handling residential sales, rentals and property management.", "Every Culver rental is professionally managed, so maintenance requests actually get answered. Tell us what you're looking for — budget, bedrooms, timing — and we'll match you with current and upcoming homes. Questions about a rental? Call 386.414.3445 or send a tenant inquiry on this page."]),
+        "links": ("More from Culver Realty", [("Sale listings: homes for sale", "/listings"), ("Property management for rental owners", "/management"), ("Contact Culver Realty", "/contact")]),
+        # Visible Q&A only, taken from existing site copy. No FAQPage JSON-LD (rich results retired May 2026).
+        "faq_schema": False,
+        "faq_heading": "Rental questions",
     },
     "/home-away": {
         "title": "Home Watch for Second Homes in Ormond Beach | Culver Realty",
@@ -201,7 +206,7 @@ PAGES = {
         "page_type": "AboutPage",
     },
     "/team": {
-        "title": "Meet the Team | Culver Realty & Property Management, Ormond Beach",
+        "title": "Meet the Team | Culver Realty & Property Management",
         "description": "Meet the experienced real estate and property management team at Culver Realty & Property Management in Ormond Beach, FL — serving Volusia and Flagler Counties.",
         "h1": "Introducing the experienced team at Culver Realty",
         "crumb": "Team",
@@ -218,8 +223,8 @@ PAGES = {
         "page_type": "FAQPage",
     },
     "/contact": {
-        "title": "Contact Culver Realty & Property Management | Ormond Beach, FL",
-        "description": "Call 386.414.3445 or email tracie.culver@tculverrealty.com. Office: 2412 John Anderson Drive, Ormond Beach, FL 32176.",
+        "title": "Contact Culver Realty & Property Management",
+        "description": "Call 386.414.3445 or email tracie.culver@tculverrealty.com to reach Culver Realty & Property Management, 2412 John Anderson Drive, Ormond Beach, FL 32176.",
         "h1": "Let's start the conversation",
         "crumb": "Contact",
         "intro": ["Buying, selling, investing, or looking for a rental or a manager you can trust — we're a phone call away. We reply within one business day — usually much sooner."],
@@ -258,6 +263,7 @@ def load_faqs() -> list:
 
 FAQS = load_faqs()
 PAGES["/home-away"]["faqs"] = load_content("home-away-faqs.json", [])
+PAGES["/rentals"]["faqs"] = load_content("rentals-faqs.json", [])
 
 # Property management hub + city pages. Copy is shared with the React pages
 # (frontend/src/content/management.json and cities.json) so the snapshot matches the app.

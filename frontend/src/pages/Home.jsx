@@ -132,7 +132,7 @@ export default function Home() {
     return (
         <Page>
             <Seo
-                title="Culver Realty & Property Management | Ormond Beach Real Estate"
+                title="Culver Realty & Property Management | Ormond Beach, FL"
                 description="Residential sales, rentals, and hands-on property management serving Volusia and Flagler Counties with a specialty in Ormond Beach. Call 386.414.3445."
                 jsonLd={LOCAL_BUSINESS_LD}
             />

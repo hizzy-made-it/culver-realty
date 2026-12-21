@@ -60,7 +60,7 @@ export default function Team() {
     return (
         <Page>
             <Seo
-                title="Meet the Team | Culver Realty & Property Management, Ormond Beach"
+                title="Meet the Team | Culver Realty & Property Management"
                 description="Meet the experienced real estate and property management team at Culver Realty & Property Management in Ormond Beach, FL — serving Volusia and Flagler Counties."
             />
             <PageHero
