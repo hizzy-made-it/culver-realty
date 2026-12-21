@@ -15,7 +15,7 @@ export default function Sellers() {
     return (
         <Page>
             <Seo
-                title="Sell Your Home in Ormond Beach & Volusia County | Culver Realty"
+                title="Sell Your Home in Ormond Beach & Volusia | Culver Realty"
                 description="Pricing, marketing, negotiation, and seamless closings across Volusia and Flagler Counties. Request a home valuation from Culver Realty & Property Management."
             />
             <PageHero

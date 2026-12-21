@@ -9,8 +9,8 @@ export default function Contact() {
     return (
         <Page>
             <Seo
-                title="Contact Culver Realty & Property Management | Ormond Beach, FL"
-                description="Call 386.414.3445 or email tracie.culver@tculverrealty.com. Office: 2412 John Anderson Drive, Ormond Beach, FL 32176."
+                title="Contact Culver Realty & Property Management"
+                description="Call 386.414.3445 or email tracie.culver@tculverrealty.com to reach Culver Realty & Property Management, 2412 John Anderson Drive, Ormond Beach, FL 32176."
             />
             <PageHero
                 eyebrow="Contact"

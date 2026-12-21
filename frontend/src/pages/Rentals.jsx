@@ -8,6 +8,9 @@ import ListingCard from "../components/site/ListingCard";
 import InquiryForm from "../components/site/InquiryForm";
 import Seo from "../components/site/Seo";
 import PageHero from "../components/site/PageHero";
+import FaqList from "../components/site/FaqList";
+import RENTALS_FAQS from "../content/rentals-faqs.json";
+import { Link } from "react-router-dom";
 
 export default function Rentals() {
     const [rentals, setRentals] = useState([]);
@@ -23,7 +26,7 @@ export default function Rentals() {
     return (
         <Page>
             <Seo
-                title="Exclusive Rentals in Ormond Beach & Volusia County | Culver Realty"
+                title="Rentals in Ormond Beach & Volusia County | Culver Realty"
                 description="Find your perfect rental home in Volusia and Flagler Counties. Exclusive rentals professionally managed by Culver Realty & Property Management."
             />
             <PageHero
@@ -68,6 +71,24 @@ export default function Rentals() {
                     </motion.div>
                 )}
             </section>
+
+            <section className="max-w-4xl mx-auto px-4 sm:px-8 py-4 md:py-8" data-testid="rentals-overview">
+                <Reveal>
+                    <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl tracking-tight font-medium text-navy">Renting with Culver Realty &amp; Property Management</h2>
+                    <p className="text-base text-slate-600 leading-relaxed mt-5">Culver Realty & Property Management helps people find rental homes in Volusia and Flagler Counties, including Ormond Beach and Daytona Beach. We are a full-service real estate brokerage and property management company based in Ormond Beach, handling residential sales, rentals and property management.</p>
+                    <p className="text-base text-slate-600 leading-relaxed mt-5">Every Culver rental is professionally managed, so maintenance requests actually get answered. Tell us what you’re looking for — budget, bedrooms, timing — and we’ll match you with current and upcoming homes. Questions about a rental? Call 386.414.3445 or send a tenant inquiry on this page.</p>
+                    <p className="text-base text-slate-600 leading-relaxed mt-5">
+                        More from Culver Realty:{" "}
+                        <Link to="/listings" className="text-navy font-semibold underline underline-offset-4" data-testid="rentals-listings-link">Sale listings: homes for sale</Link>
+                        {" · "}
+                        <Link to="/management" className="text-navy font-semibold underline underline-offset-4" data-testid="rentals-management-link">Property management for rental owners</Link>
+                        {" · "}
+                        <Link to="/contact" className="text-navy font-semibold underline underline-offset-4" data-testid="rentals-contact-link">Contact Culver Realty</Link>
+                    </p>
+                </Reveal>
+            </section>
+
+            <FaqList heading="Rental questions" faqs={RENTALS_FAQS} testid="rentals-faq" />
 
             <section className="bg-sand-200 py-16 md:py-24">
                 <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
