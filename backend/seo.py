@@ -162,13 +162,13 @@ PAGES = {
     "/management": {},  # filled from frontend/src/content/management.json below
     "/rentals": {
         "title": "Rentals in Ormond Beach & Volusia County | Culver Realty",
-        "description": "Find your perfect rental home in Volusia and Flagler Counties. Exclusive rentals professionally managed by Culver Realty & Property Management.",
-        "h1": "Find your perfect rental home today",
+        "description": "Browse Ormond Beach rentals and homes across Volusia and Flagler counties. Ask Culver Realty about availability, lease terms and showings.",
+        "h1": "Homes for rent in Ormond Beach and nearby communities",
         "crumb": "Rental Listings",
-        "intro": ["Culver Realty & Property Management specializes in helping you find rental homes in beautiful Volusia and Flagler Counties. Our dedicated team ensures a seamless rental process, with a variety of homes to suit your lifestyle and budget. Our rentals move quickly."],
+        "intro": ["Explore current rentals in Volusia and Flagler counties. Open a listing to ask about that home, or send a tenant inquiry with your preferred move-in date. Our rentals move quickly."],
         "listings": [{"listing_type": "rent", "status": "live", "heading": "Available rentals"}],
         "service": ("Residential rental leasing", "Rental housing"),
-        "local": ("Renting with Culver Realty & Property Management", ["Culver Realty & Property Management helps people find rental homes in Volusia and Flagler Counties, including Ormond Beach and Daytona Beach. We are a full-service real estate brokerage and property management company based in Ormond Beach, handling residential sales, rentals and property management.", "Every Culver rental is professionally managed, so maintenance requests actually get answered. Tell us what you're looking for — budget, bedrooms, timing — and we'll match you with current and upcoming homes. Questions about a rental? Call 386.414.3445 or send a tenant inquiry on this page."]),
+        "local": ("Planning a move to Ormond Beach with Culver Realty & Property Management", ["If you commute between Ormond Beach and Daytona Beach, consider which side of the Halifax River you want to live on. Compare the drive from each address to your daily destinations. If you need access to I-95 or a short trip to the beach, mention that in your inquiry.", "Every Culver rental is professionally managed, so maintenance requests actually get answered. Tell us what you're looking for — budget, bedrooms, timing — and we'll match you with current and upcoming homes. Questions about a rental? Call 386.414.3445 or send a tenant inquiry on this page."]),
         "links": ("More from Culver Realty", [("Sale listings: homes for sale", "/listings"), ("Property management for rental owners", "/management"), ("Contact Culver Realty", "/contact")]),
         # Visible Q&A only, taken from existing site copy. No FAQPage JSON-LD (rich results retired May 2026).
         "faq_schema": False,
