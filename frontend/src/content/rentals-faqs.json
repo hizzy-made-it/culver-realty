@@ -5,7 +5,7 @@
   },
   {
     "q": "How do I ask about a rental?",
-    "a": "Call 386.414.3445 or send a tenant inquiry on this page or through our Contact page. Tell us what you're looking for — budget, bedrooms, timing — and we'll match you with current and upcoming homes."
+    "a": "For a specific home, open the rental listing and use Ask about this property. That form includes the property details with your message. For a broader search, use the tenant inquiry on this page or call 386.414.3445 with your budget, bedroom count and move-in date."
   },
   {
     "q": "What is the process for leasing a rental?",
@@ -14,5 +14,9 @@
   {
     "q": "Who manages Culver rentals, and how do tenants request maintenance?",
     "a": "Every Culver rental is professionally managed. For maintenance requests, contact our office directly and we will coordinate the necessary repairs on your behalf. Owners who want their rental managed can see our Property Management page."
+  },
+  {
+    "q": "What costs should I confirm before touring an Ormond Beach rental?",
+    "a": "Ask for the monthly rent, deposit, application fees and any pet charges. Confirm which utilities, lawn care and parking arrangements are included for that address so you can compare the total monthly cost."
   }
 ]
