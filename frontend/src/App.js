@@ -31,6 +31,7 @@ import AdminLeads from "@/pages/admin/AdminLeads";
 function ScrollToTop() {
     const { pathname } = useLocation();
     useEffect(() => {
+        window.dispatchEvent(new Event("public-route-change"));
         // Public routes reset in SiteLayout after the exit fade; admin has no transition.
         if (pathname.startsWith("/admin")) window.scrollTo({ top: 0, behavior: "instant" });
     }, [pathname]);
