@@ -1,3 +1,4 @@
+import RentalCashFlow from "./RentalCashFlow";
 import { Link } from "react-router-dom";
 import { ArrowRight, Building2, TrendingUp, ShieldCheck } from "lucide-react";
 import { Page, Reveal, StaggerGroup, StaggerItem } from "../components/motion";
@@ -50,6 +51,7 @@ export default function Investors() {
                         </StaggerItem>
                     ))}
                 </StaggerGroup>
+                <RentalCashFlow />
                 <Reveal className="mt-16 bg-navy text-bone p-8 md:p-12 flex flex-col md:flex-row md:items-center justify-between gap-6">
                     <div>
                         <h2 className="font-serif text-2xl sm:text-3xl font-medium">Let's talk numbers.</h2>
