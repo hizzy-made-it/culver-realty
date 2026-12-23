@@ -10,24 +10,62 @@ import ListingCard from "../components/site/ListingCard";
 import Seo from "../components/site/Seo";
 
 // Same display heuristics as backend/seo.py (titles <= 60, descriptions <= 160, whole sentences only).
-const fitTitle = (base) => (`${base} | Culver Realty`.length <= 60 ? `${base} | Culver Realty` : base);
+const fitTitle = (base) => {
+    const compact = base.length > 60 ? base.replace(/\bAPT\.? +(?=[A-Za-z0-9-]+,)/gi, "#") : base;
+    return `${compact} | Culver Realty`.length <= 60 ? `${compact} | Culver Realty` : compact;
+};
 const fitDescription = (sentences) =>
     sentences.filter(Boolean).reduce((out, x, i) => (i === 0 ? x : (out + " " + x).length <= 160 ? out + " " + x : out), "");
 
+const isPublic = (p, slug) => p?.slug === slug && ["live", "pending", "sold"].includes(p.status);
+
+function initialListing(slug) {
+    try {
+        const data = JSON.parse(document.getElementById("listing-data")?.textContent || "null");
+        return isPublic(data?.property, slug) ? data : null;
+    } catch {
+        return null;
+    }
+}
+
 export default function ListingDetail() {
     const { slug } = useParams();
-    const [data, setData] = useState(null);
-    const [notFound, setNotFound] = useState(false);
+    return <ListingPage key={slug} slug={slug} />;
+}
+
+function ListingPage({ slug }) {
+    const [data, setData] = useState(() => initialListing(slug));
+    const [error, setError] = useState(null);
 
     useEffect(() => {
-        setData(null);
-        setNotFound(false);
+        // Only the initial document has a current snapshot. Later navigation fetches fresh data.
+        document.getElementById("listing-data")?.remove();
+        if (data) return;
+        let active = true;
         api.get(`/properties/${slug}`)
-            .then((r) => setData(r.data))
-            .catch(() => setNotFound(true));
-    }, [slug]);
+            .then(({ data: result }) => {
+                if (!active) return;
+                if (isPublic(result?.property, slug)) setData(result);
+                else setError(result?.property?.slug === slug ? "missing" : "temporary");
+            })
+            .catch((err) => {
+                if (active) setError(err.response?.status === 404 ? "missing" : "temporary");
+            });
+        return () => { active = false; };
+    }, [slug, data]);
 
-    if (notFound) {
+    if (error === "temporary") {
+        return (
+            <Page>
+                <div className="max-w-7xl mx-auto px-4 py-32 text-center">
+                    <p className="font-serif text-3xl text-navy">We couldn’t load the property details.</p>
+                    <a href={`/listings/${slug}`} className="inline-block mt-6 underline">Retry this listing</a>
+                </div>
+            </Page>
+        );
+    }
+
+    if (error === "missing") {
         return (
             <Page>
                 <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-32 text-center" data-testid="listing-not-found">
@@ -86,7 +124,7 @@ export default function ListingDetail() {
     return (
         <Page>
             <Seo
-                title={fitTitle(`${p.address}, ${p.city} FL — ${fmtPrice(p.price, p.listing_type)}`)}
+                title={fitTitle(`${p.address}, ${p.city} FL${Number(p.price) > 0 ? ` — ${fmtPrice(p.price, p.listing_type)}` : ""}`)}
                 description={fitDescription([
                     `${statusLabel(p)}: ${p.address}, ${p.city}, FL.`,
                     `${p.beds ?? ""} bed / ${p.baths ?? ""} bath${p.sqft ? `, ${fmtSqft(p.sqft)} sqft` : ""}.`,
@@ -207,7 +245,7 @@ export default function ListingDetail() {
                                 type="listing_inquiry"
                                 listingId={p.id}
                                 listingAddress={fullAddress(p)}
-                                title="Ask about this property"
+                                title={p.status === "sold" ? "Ask about similar homes" : "Ask about this property"}
                                 subtitle="The Culver Realty team will get back to you personally."
                             />
                         </div>
