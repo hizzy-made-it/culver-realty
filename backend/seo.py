@@ -424,6 +424,8 @@ DESC_MAX = 160   # display heuristic (claude-seo seo-page: 120-160 chars)
 
 def fit_title(base: str, brand: str) -> str:
     """Keep the brand suffix only when the full title still fits TITLE_MAX."""
+    if len(base) > TITLE_MAX:
+        base = re.sub(r"\bAPT\.? +(?=[A-Za-z0-9-]+,)", "#", base, flags=re.I)
     full = f"{base} | {brand}"
     return full if len(full) <= TITLE_MAX else base
 
@@ -691,6 +693,25 @@ def inject(template: str, *, title, description, head, body) -> str:
     return out.replace('<div id="root"></div>', f'<div id="root">{shell}</div>', 1)
 
 
+def listing_snapshot(p: dict, similar: list) -> str:
+    """Keep public details available after React replaces the server-rendered markup."""
+    fields = ("id", "slug", "title", "address", "city", "state", "zip", "price", "status",
+              "listing_type", "beds", "baths", "sqft", "lot", "year_built", "property_type",
+              "description", "features", "lat", "lng", "source_url", "mls_name", "mls_id",
+              "mls_disclaimer", "listing_broker", "listing_agent")
+
+    def visible(row):
+        item = {k: row[k] for k in fields if k in row}
+        item["photos"] = [{k: pic[k] for k in ("url", "alt", "cover") if k in pic}
+                          for pic in row.get("photos") or [] if pic.get("url") and not pic.get("hidden")]
+        return item
+
+    data = {"property": visible(p), "similar": [visible(row) for row in similar if row.get("status") == "live"]}
+    # A literal closing script tag in a description must stay inside the JSON.
+    payload = json.dumps(data, separators=(",", ":")).replace("<", "\\u003c")
+    return f'<script id="listing-data" type="application/json">{payload}</script>'
+
+
 async def render(path: str, template: str, db) -> tuple[str, int, dict]:
     """Return (html, status, headers) for a front-end route."""
     path = "/" + path.strip("/") if path.strip("/") else "/"
@@ -763,6 +784,7 @@ async def render(path: str, template: str, db) -> tuple[str, int, dict]:
             body = crumbs_html([parent, (full_address(p), path)]) + detail_body(p, similar)
             head = head_tags(title=title, description=description, canonical=canonical, image=cover(p),
                              image_alt=full_address(p), ld_json=graph(*nodes), path=path)
+            head += listing_snapshot(p, similar)
             return inject(template, title=title, description=description, head=head, body=body), 200, headers
 
     title = f'Page not found | {BRAND["short"]}'
@@ -779,7 +801,7 @@ AI_BOTS = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-Searc
 
 
 def robots_txt() -> str:
-    rules = "Allow: /\nAllow: /api/uploads/\nDisallow: /admin\nDisallow: /api/\n"
+    rules = "Allow: /\nAllow: /api/uploads/\nAllow: /api/properties$\nAllow: /api/properties?\nAllow: /api/properties/cities$\nDisallow: /admin\nDisallow: /api/\n"
     groups = ["User-agent: *\n" + rules]
     groups.append("".join(f"User-agent: {b}\n" for b in AI_BOTS) + rules)
     return "# Culver Realty & Property Management\n# AI assistants and search engines are welcome.\n\n" + "\n".join(groups) + f"\nSitemap: {SITE}/sitemap.xml\n"
