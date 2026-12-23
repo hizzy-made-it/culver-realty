@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { Phone, Mail, MapPin } from "lucide-react";
 import { Page, Reveal, StaggerGroup, StaggerItem } from "../components/motion";
 import Seo from "../components/site/Seo";
@@ -14,8 +15,8 @@ export default function Contact() {
             />
             <PageHero
                 eyebrow="Contact"
-                title="Let's start the conversation"
-                sub="Buying, selling, investing, or looking for a rental or a manager you can trust — we're a phone call away."
+                title="Contact Culver Realty in Ormond Beach"
+                sub="Reach our Ormond Beach office about buying, selling, renting or managing a home in Volusia or Flagler County."
                 video="/api/uploads/seed/video/contact-office"
                 poster="/api/uploads/seed/video/contact-office-poster.jpg"
                 alt="Culver Realty & Property Management office in Ormond Beach"
@@ -67,6 +68,14 @@ export default function Contact() {
                     <a href={MAP_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 mt-3 text-xs font-semibold tracking-wider uppercase text-navy hover:text-gold min-h-[44px]" data-testid="contact-directions">
                         <MapPin size={14} /> Get directions on Google Maps
                     </a>
+                    <h2 className="font-serif text-2xl font-medium text-navy mt-8">What to include in your message</h2>
+                    <p className="mt-3 text-base leading-relaxed text-slate-600">For a showing, send the listing address or link and a few times you can visit. If you want to rent, include your move-in date, monthly budget and any questions about the lease.</p>
+                    <p className="mt-3 text-base leading-relaxed text-slate-600">Selling or looking for a property manager? Tell us the city, property type, whether the home is occupied and when you want to get started. Leave financial documents and account numbers out of this form.</p>
+                    <div className="mt-4 flex flex-wrap gap-x-5">
+                        <Link to="/rentals" className="inline-flex items-center min-h-[44px] text-sm font-medium text-navy underline underline-offset-4">Find a rental</Link>
+                        <Link to="/listings" className="inline-flex items-center min-h-[44px] text-sm font-medium text-navy underline underline-offset-4">Browse homes for sale</Link>
+                        <Link to="/management" className="inline-flex items-center min-h-[44px] text-sm font-medium text-navy underline underline-offset-4">Explore property management</Link>
+                    </div>
                 </Reveal>
                 <Reveal className="lg:col-span-7" delay={0.1}>
                     <div className="bg-white border border-navy/10 p-7 md:p-10 shadow-sm">

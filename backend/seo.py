@@ -126,9 +126,11 @@ PAGES = {
     "/buyers": {
         "title": "Buy a Home in Ormond Beach & Volusia County | Culver Realty",
         "description": "First-home and move-up buyers in Volusia and Flagler Counties trust Culver Realty for local expertise and honest guidance. Call 386.414.3445.",
-        "h1": "Find your place on the coast — with someone who lives here",
+        "h1": "Buying a home in Ormond Beach or Volusia County",
         "crumb": "Buyers",
-        "intro": ["We like to consider ourselves experts in the areas we serve — because we live here, shop here, and have fun here. Whether it's your first home or your forever home, we understand the unique needs that come with what could be the largest purchase of your life."],
+        "intro": ["Tell us where you want to live, what you want to spend each month and when you need to move. We help buyers compare homes across Volusia and Flagler counties."],
+        "local": ("What to compare before a showing", ["Comparing a condo in Daytona Beach Shores with a house in Ormond Beach? Put both on a monthly budget. Include insurance estimates for each address, property taxes and association dues alongside your loan payment.", "For a condo, ask what the dues cover and whether any assessments are planned. For a house, ask when the roof was replaced and what maintenance records are available. Bring your questions and the listing address to your first conversation."]),
+        "extra_links": [("Ask about a showing", "/contact"), ("Explore rentals while you look", "/rentals")],
         "service": ("Home buyer representation", "Real estate buyer's agent"),
     },
     "/sellers": {
@@ -225,9 +227,11 @@ PAGES = {
     "/contact": {
         "title": "Contact Culver Realty & Property Management",
         "description": "Call 386.414.3445 or email tracie.culver@tculverrealty.com to reach Culver Realty & Property Management, 2412 John Anderson Drive, Ormond Beach, FL 32176.",
-        "h1": "Let's start the conversation",
+        "h1": "Contact Culver Realty in Ormond Beach",
         "crumb": "Contact",
-        "intro": ["Buying, selling, investing, or looking for a rental or a manager you can trust — we're a phone call away. We reply within one business day — usually much sooner."],
+        "intro": ["Reach our Ormond Beach office about buying, selling, renting or managing a home in Volusia or Flagler County."],
+        "local": ("What to include in your message", ["For a showing, send the listing address or link and a few times you can visit. If you want to rent, include your move-in date, monthly budget and any questions about the lease.", "Selling or looking for a property manager? Tell us the city, property type, whether the home is occupied and when you want to get started. Leave financial documents and account numbers out of this form."]),
+        "extra_links": [("Find a rental", "/rentals"), ("Browse homes for sale", "/listings"), ("Explore property management", "/management")],
         "page_type": "ContactPage",
     },
 }

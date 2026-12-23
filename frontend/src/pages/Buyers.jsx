@@ -21,8 +21,8 @@ export default function Buyers() {
             />
             <PageHero
                 eyebrow="For buyers"
-                title="Find your place on the coast — with someone who lives here"
-                sub="We like to consider ourselves experts in the areas we serve — because we live here, shop here, and have fun here. Whether it's your first home or your forever home, we understand the unique needs that come with what could be the largest purchase of your life."
+                title="Buying a home in Ormond Beach or Volusia County"
+                sub="Tell us where you want to live, what you want to spend each month and when you need to move. We help buyers compare homes across Volusia and Flagler counties."
                 video="/api/uploads/seed/video/buyers-coast"
                 poster="/api/uploads/seed/video/buyers-coast-poster.jpg"
                 alt="Aerial view of the Ormond Beach coastline"
@@ -58,6 +58,13 @@ export default function Buyers() {
                         <a href={BRAND.phoneHref} data-testid="buyers-call-button" className="inline-flex items-center justify-center px-7 py-3.5 border border-navy text-navy text-sm font-semibold tracking-wider uppercase hover:bg-navy hover:text-bone transition-all min-h-[44px]">
                             Call {BRAND.phone}
                         </a>
+                    </div>
+                    <h2 className="font-serif text-2xl font-medium text-navy mt-8">What to compare before a showing</h2>
+                    <p className="mt-3 text-base leading-relaxed text-slate-600">Comparing a condo in Daytona Beach Shores with a house in Ormond Beach? Put both on a monthly budget. Include insurance estimates for each address, property taxes and association dues alongside your loan payment.</p>
+                    <p className="mt-3 text-base leading-relaxed text-slate-600">For a condo, ask what the dues cover and whether any assessments are planned. For a house, ask when the roof was replaced and what maintenance records are available. Bring your questions and the listing address to your first conversation.</p>
+                    <div className="mt-4 flex flex-wrap gap-x-5">
+                        <Link to="/contact" className="inline-flex items-center min-h-[44px] text-sm font-medium text-navy underline underline-offset-4">Ask about a showing</Link>
+                        <Link to="/rentals" className="inline-flex items-center min-h-[44px] text-sm font-medium text-navy underline underline-offset-4">Explore rentals while you look</Link>
                     </div>
                 </Reveal>
             </section>
