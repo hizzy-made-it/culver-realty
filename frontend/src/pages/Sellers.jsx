@@ -3,6 +3,9 @@ import { Page, Reveal, StaggerGroup, StaggerItem } from "../components/motion";
 import Seo from "../components/site/Seo";
 import PageHero from "../components/site/PageHero";
 import InquiryForm from "../components/site/InquiryForm";
+import FaqList from "../components/site/FaqList";
+import SELLERS_FAQS from "../content/sellers-faqs.json";
+import { Link } from "react-router-dom";
 
 const STEPS = [
     { title: "Strategic pricing", copy: "A data-informed price backed by street-level knowledge of Ormond Beach, Daytona, and Flagler — not a generic algorithm." },
@@ -40,6 +43,24 @@ export default function Sellers() {
                     ))}
                 </StaggerGroup>
             </section>
+            <section className="max-w-4xl mx-auto px-4 sm:px-8 py-4 md:py-8" data-testid="sellers-overview">
+                <Reveal>
+                    <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl tracking-tight font-medium text-navy">Preparing to sell your home in Ormond Beach or Volusia County</h2>
+                    <p className="text-base text-slate-600 leading-relaxed mt-5">Request a no-obligation valuation. We'll look at recent sales around your neighborhood — and the details portals miss, like condition, upgrades, and street appeal.</p>
+                    <p className="text-base text-slate-600 leading-relaxed mt-5">The valuation covers recent comparable sales and coastal market trends, and ends with a clear plan to list, if and when you're ready. Request a home valuation on this page or call 386.414.3445, and we'll follow up within one business day.</p>
+                    <p className="text-base text-slate-600 leading-relaxed mt-5">
+                        More from Culver Realty:{" "}
+                        <Link to="/listings" className="text-navy font-semibold underline underline-offset-4" data-testid="sellers-listings-link">Sale listings: homes for sale</Link>
+                        {" · "}
+                        <Link to="/team" className="text-navy font-semibold underline underline-offset-4" data-testid="sellers-team-link">Meet the Culver Realty team</Link>
+                        {" · "}
+                        <Link to="/contact" className="text-navy font-semibold underline underline-offset-4" data-testid="sellers-contact-link">Contact Culver Realty</Link>
+                    </p>
+                </Reveal>
+            </section>
+
+            <FaqList heading="Selling questions" faqs={SELLERS_FAQS} testid="sellers-faq" />
+
             <section className="bg-sand-200 py-16 md:py-24">
                 <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
                     <Reveal className="lg:col-span-6">
