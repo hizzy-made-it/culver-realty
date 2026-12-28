@@ -145,8 +145,13 @@ PAGES = {
             ("Negotiation", "Experienced, steady negotiation from first offer through inspection and appraisal."),
             ("Seamless closing", "Clear communication at every step so closing day feels like a formality, not a hurdle."),
             ("Request a home valuation", "Tell us about your property and we'll follow up within one business day."),
+            ("Preparing to sell your home in Ormond Beach or Volusia County", "Request a no-obligation valuation. We'll look at recent sales around your neighborhood — and the details portals miss, like condition, upgrades, and street appeal. The valuation covers recent comparable sales and coastal market trends, and ends with a clear plan to list, if and when you're ready. Request a home valuation on this page or call 386.414.3445, and we'll follow up within one business day."),
         ],
         "service": ("Home selling & listing services", "Real estate listing agent"),
+        "links": ("More from Culver Realty", [("Sale listings: homes for sale", "/listings"), ("Meet the Culver Realty team", "/team"), ("Contact Culver Realty", "/contact")]),
+        # Visible Q&A only, taken from existing site copy (FAQ, Sellers valuation section, Team). No FAQPage JSON-LD.
+        "faq_schema": False,
+        "faq_heading": "Selling questions",
     },
     "/investors": {
         "title": "Investment Properties in Volusia & Flagler | Culver Realty",
@@ -268,6 +273,7 @@ def load_faqs() -> list:
 FAQS = load_faqs()
 PAGES["/home-away"]["faqs"] = load_content("home-away-faqs.json", [])
 PAGES["/rentals"]["faqs"] = load_content("rentals-faqs.json", [])
+PAGES["/sellers"]["faqs"] = load_content("sellers-faqs.json", [])
 
 # Property management hub + city pages. Copy is shared with the React pages
 # (frontend/src/content/management.json and cities.json) so the snapshot matches the app.
@@ -811,13 +817,33 @@ def _lastmod(s: Optional[str]) -> str:
     return (s or datetime.now(timezone.utc).isoformat())[:10]
 
 
+# Static pages: date (America/New_York) of the last significant content change, from the
+# repo history of each page's React source, shared content JSON and backend/seo.py entry.
+# Before this map, these URLs used the request date, so their lastmod changed every day.
+STATIC_PAGE_LASTMOD = {
+    "/buyers": "2026-12-22",
+    "/sellers": "2026-12-28",
+    "/investors": "2026-12-22",
+    "/management": "2026-10-30",
+    "/home-away": "2026-12-14",
+    "/about": "2026-10-10",
+    "/team": "2026-12-21",
+    "/faq": "2026-12-14",
+    "/contact": "2026-12-22",
+    "/property-management/ormond-beach": "2026-12-22",
+    "/property-management/daytona-beach": "2026-10-30",
+    "/property-management/holly-hill": "2026-10-30",
+    "/property-management/palm-coast": "2026-10-30",
+}
+
+
 async def sitemap_xml(db) -> str:
     props = await db.list("properties", {"status": {"$ne": "draft"}}, sort=("created_at", -1))
     pub = [p for p in props if public_listing(p)]
     newest = max((p.get("updated_at") or p.get("created_at") or "" for p in pub), default="")
     urls = []
     for path in PAGES:
-        lm = _lastmod(newest) if path in ("/", "/listings", "/rentals") else _lastmod(None)
+        lm = _lastmod(newest) if path in ("/", "/listings", "/rentals") else STATIC_PAGE_LASTMOD.get(path, _lastmod(None))
         urls.append(f"<url><loc>{e(SITE + path if path != '/' else SITE + '/')}</loc><lastmod>{lm}</lastmod></url>")
     for p in pub:
         imgs = [x["url"] for x in (p.get("photos") or []) if not x.get("hidden")][:5]
