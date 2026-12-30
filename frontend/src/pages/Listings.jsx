@@ -134,7 +134,7 @@ export default function Listings() {
                         <SlidersHorizontal size={14} />
                         Filters
                         {activeFilterCount > 0 && (
-                            <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-gold text-white text-[0.65rem]">{activeFilterCount}</span>
+                            <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-gold text-navy text-[0.65rem]">{activeFilterCount}</span>
                         )}
                     </button>
                 </div>

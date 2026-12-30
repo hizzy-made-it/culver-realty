@@ -10,7 +10,7 @@ export default function MobileCallBar() {
             <a
                 href={BRAND.phoneHref}
                 data-testid="mobile-call-button"
-                className="flex-1 min-h-[44px] inline-flex items-center justify-center gap-2 bg-gold text-white text-sm font-semibold tracking-wider uppercase active:scale-[0.98] transition-transform"
+                className="flex-1 min-h-[44px] inline-flex items-center justify-center gap-2 bg-gold text-navy text-sm font-semibold tracking-wider uppercase active:scale-[0.98] transition-transform"
             >
                 <Phone size={16} /> Call {BRAND.phone}
             </a>

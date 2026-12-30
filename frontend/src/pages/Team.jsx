@@ -106,7 +106,7 @@ export default function Team() {
                     <h2 className="font-serif text-2xl sm:text-3xl font-medium">Work with a team that puts relationships first</h2>
                     <p className="text-sm text-bone/70 mt-3">Call {BRAND.phone} or email {BRAND.email}</p>
                     <div className="flex flex-wrap justify-center gap-4 mt-7">
-                        <a href={BRAND.phoneHref} data-testid="team-call-button" className="btn-sheen inline-flex items-center justify-center px-7 py-3.5 bg-gold text-white text-sm font-semibold tracking-wider uppercase hover:bg-gold-hover transition-all min-h-[44px]">
+                        <a href={BRAND.phoneHref} data-testid="team-call-button" className="btn-sheen inline-flex items-center justify-center px-7 py-3.5 bg-gold text-navy text-sm font-semibold tracking-wider uppercase hover:bg-gold-hover transition-all min-h-[44px]">
                             Call {BRAND.phone}
                         </a>
                         <a href="/contact" data-testid="team-contact-button" className="inline-flex items-center justify-center px-7 py-3.5 border border-bone/40 text-bone text-sm font-semibold tracking-wider uppercase hover:bg-bone hover:text-navy transition-all min-h-[44px]">

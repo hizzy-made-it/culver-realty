@@ -85,7 +85,7 @@ export default function Faq() {
                         <h2 className="font-serif text-2xl font-medium">Still have a question?</h2>
                         <p className="text-sm text-bone/70 mt-2">Our team is happy to help — no online forms required.</p>
                     </div>
-                    <a href={BRAND.phoneHref} data-testid="faq-call-button" className="btn-sheen inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-gold text-white text-sm font-semibold tracking-wider uppercase hover:bg-gold-hover transition-all min-h-[44px] shrink-0">
+                    <a href={BRAND.phoneHref} data-testid="faq-call-button" className="btn-sheen inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-gold text-navy text-sm font-semibold tracking-wider uppercase hover:bg-gold-hover transition-all min-h-[44px] shrink-0">
                         <Phone size={15} /> Call {BRAND.phone}
                     </a>
                 </Reveal>

@@ -101,23 +101,34 @@ function ListingPage({ slug }) {
         { icon: MapPin, label: "Lot", value: p.lot || "—" },
     ];
 
+    // Used only when a visitor moves between pages inside the app; the server sends
+    // the fuller version (backend/seo.py, listing_ld) on the first load. The address
+    // describes the home, not the listing page, and a sold home carries no offer.
+    const listingUrl = `https://www.culverrealtygroup.com/listings/${slug}`;
     const jsonLd = {
         "@context": "https://schema.org",
         "@type": "RealEstateListing",
-        name: p.title,
-        url: window.location.href,
-        address: {
-            "@type": "PostalAddress",
-            streetAddress: p.address,
-            addressLocality: p.city,
-            addressRegion: p.state || "FL",
-            postalCode: p.zip,
-            addressCountry: "US",
+        "@id": `${listingUrl}#listing`,
+        name: p.title || fullAddress(p),
+        url: listingUrl,
+        about: {
+            "@type": "Accommodation",
+            "@id": `${listingUrl}#home`,
+            name: fullAddress(p),
+            address: {
+                "@type": "PostalAddress",
+                streetAddress: p.address,
+                addressLocality: p.city,
+                addressRegion: p.state || "FL",
+                postalCode: p.zip || undefined,
+                addressCountry: "US",
+            },
         },
-        "offers": p.price ? {
+        offers: p.price && p.status !== "sold" ? {
             "@type": "Offer",
             price: p.price,
             priceCurrency: "USD",
+            itemOffered: { "@id": `${listingUrl}#home` },
         } : undefined,
     };
 
@@ -145,7 +156,7 @@ function ListingPage({ slug }) {
             <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-10 md:py-14 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
                 <div className="lg:col-span-8">
                     <div className="flex flex-wrap items-center gap-4">
-                        <span className={`px-3 py-1 text-[0.65rem] font-semibold tracking-wider uppercase ${p.status === "sold" ? "bg-gold text-white" : "bg-navy text-bone"}`} data-testid="detail-status-pill">
+                        <span className={`px-3 py-1 text-[0.65rem] font-semibold tracking-wider uppercase ${p.status === "sold" ? "bg-gold text-navy" : "bg-navy text-bone"}`} data-testid="detail-status-pill">
                             {statusLabel(p)}
                         </span>
                         {p.listing_type === "rent" && (
@@ -250,7 +261,7 @@ function ListingPage({ slug }) {
                             />
                         </div>
                         <div className="grid grid-cols-2 gap-3">
-                            <a href={BRAND.phoneHref} data-testid="detail-call-button" className="btn-sheen inline-flex items-center justify-center gap-2 px-4 py-3.5 bg-gold text-white text-xs font-semibold tracking-wider uppercase hover:bg-gold-hover transition-all min-h-[44px]">
+                            <a href={BRAND.phoneHref} data-testid="detail-call-button" className="btn-sheen inline-flex items-center justify-center gap-2 px-4 py-3.5 bg-gold text-navy text-xs font-semibold tracking-wider uppercase hover:bg-gold-hover transition-all min-h-[44px]">
                                 <Phone size={14} /> Call
                             </a>
                             <a href={BRAND.emailHref} data-testid="detail-email-button" className="inline-flex items-center justify-center gap-2 px-4 py-3.5 border border-navy text-navy text-xs font-semibold tracking-wider uppercase hover:bg-navy hover:text-bone transition-all min-h-[44px]">

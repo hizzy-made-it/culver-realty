@@ -48,7 +48,7 @@ export default function CityManagement() {
                 size="md"
                 testid={`city-hero-${city.slug}`}
             >
-                <a href={BRAND.phoneHref} className="btn-sheen inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-gold text-white text-sm font-semibold tracking-wider uppercase hover:bg-gold-hover transition-all min-h-[44px]">
+                <a href={BRAND.phoneHref} className="btn-sheen inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-gold text-navy text-sm font-semibold tracking-wider uppercase hover:bg-gold-hover transition-all min-h-[44px]">
                     <Phone size={15} /> Call {BRAND.phone}
                 </a>
             </PageHero>

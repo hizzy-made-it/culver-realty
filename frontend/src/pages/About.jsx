@@ -77,7 +77,7 @@ export default function About() {
                             />
                         </div>
                     </div>
-                    <Link to="/contact" data-testid="about-contact-button" className="btn-sheen mt-6 inline-flex items-center justify-center gap-2 w-full px-7 py-3.5 bg-gold text-white text-sm font-semibold tracking-wider uppercase hover:bg-gold-hover transition-all min-h-[44px]">
+                    <Link to="/contact" data-testid="about-contact-button" className="btn-sheen mt-6 inline-flex items-center justify-center gap-2 w-full px-7 py-3.5 bg-gold text-navy text-sm font-semibold tracking-wider uppercase hover:bg-gold-hover transition-all min-h-[44px]">
                         Get in touch <ArrowRight size={15} />
                     </Link>
                 </Reveal>
