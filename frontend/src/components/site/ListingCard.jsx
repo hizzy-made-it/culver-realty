@@ -34,7 +34,7 @@ export default function ListingCard({ property, index = 0 }) {
                     )}
                     <span
                         className={`absolute top-4 left-4 z-10 px-3 py-1 text-[0.65rem] font-semibold tracking-wider uppercase backdrop-blur-md ${
-                            isSold ? "bg-gold/95 text-white" : "bg-navy/90 text-bone"
+                            isSold ? "bg-gold/95 text-navy" : "bg-navy/90 text-bone"
                         }`}
                         data-testid={`listing-status-${property.slug}`}
                     >

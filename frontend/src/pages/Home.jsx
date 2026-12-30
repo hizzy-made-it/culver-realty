@@ -179,7 +179,7 @@ export default function Home() {
                         <Link
                             to="/listings"
                             data-testid="hero-sale-listings-button"
-                            className="btn-sheen w-full sm:w-auto inline-flex items-center justify-center gap-3 px-10 py-4.5 bg-gold text-white text-sm font-semibold tracking-[0.2em] uppercase hover:bg-gold-hover active:scale-[0.98] transition-all duration-200 shadow-lg shadow-navy-deep/30 min-h-[52px]"
+                            className="btn-sheen w-full sm:w-auto inline-flex items-center justify-center gap-3 px-10 py-4.5 bg-gold text-navy text-sm font-semibold tracking-[0.2em] uppercase hover:bg-gold-hover active:scale-[0.98] transition-all duration-200 shadow-lg shadow-navy-deep/30 min-h-[52px]"
                         >
                             Sale Listings <ArrowRight size={16} />
                         </Link>
@@ -281,7 +281,7 @@ export default function Home() {
                                             className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                                         />
                                         <div className="absolute inset-0 bg-gradient-to-t from-navy-deep/70 to-transparent" />
-                                        <span className="absolute bottom-4 left-4 inline-flex items-center justify-center w-11 h-11 bg-gold text-white">
+                                        <span className="absolute bottom-4 left-4 inline-flex items-center justify-center w-11 h-11 bg-gold text-navy">
                                             <pillar.icon size={20} />
                                         </span>
                                     </div>
@@ -392,7 +392,7 @@ export default function Home() {
                             <Link
                                 to="/contact"
                                 data-testid="final-cta-contact-button"
-                                className="btn-sheen inline-flex items-center justify-center px-7 py-3.5 bg-gold text-white text-sm font-semibold tracking-wider uppercase hover:bg-gold-hover active:scale-[0.98] transition-all shadow-md min-h-[44px]"
+                                className="btn-sheen inline-flex items-center justify-center px-7 py-3.5 bg-gold text-navy text-sm font-semibold tracking-wider uppercase hover:bg-gold-hover active:scale-[0.98] transition-all shadow-md min-h-[44px]"
                             >
                                 Schedule a conversation
                             </Link>

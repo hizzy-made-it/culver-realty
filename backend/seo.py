@@ -495,7 +495,6 @@ def listing_ld(p: dict, url: str) -> list:
     }
     if p.get("beds") is not None:
         home["numberOfBedrooms"] = p["beds"]
-        home["numberOfRooms"] = p["beds"]
     if p.get("baths") is not None:
         home["numberOfBathroomsTotal"] = p["baths"]
     if p.get("sqft"):
@@ -522,6 +521,7 @@ def listing_ld(p: dict, url: str) -> list:
             "priceCurrency": "USD",
             "businessFunction": "http://purl.org/goodrelations/v1#LeaseOut" if rent else "http://purl.org/goodrelations/v1#Sell",
             "availability": "https://schema.org/LimitedAvailability" if p.get("status") == "pending" else "https://schema.org/InStock",
+            "itemOffered": {"@id": url + "#home"},
             "seller": {"@id": ORG_ID},
         }
         if rent:
