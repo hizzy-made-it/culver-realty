@@ -43,11 +43,17 @@
       const a = e.target.closest('a');
       if (a?.protocol === 'tel:') record('call_click');
       if (a?.protocol === 'sms:') record('sms_click');
-      if (e.target.closest('[data-quote], [data-job], a[href$="#quote"]')) record('estimate_open');
+      if (a?.protocol === 'mailto:') record('email_click');
+      if (a?.hash === '#owner-inquiry') record('owner_inquiry_open');
     }, true);
-    document.addEventListener('submit', e => {
-      if (e.target.matches('.mini, #details, [data-testid="quote-form"]')) record('estimate_review');
-    }, true);
+    // InquiryForm.jsx sends this once the server has accepted a message. It carries only
+    // which form was used (management, seller, listing_inquiry...), never what was typed.
+    window.addEventListener('culver:inquiry-sent', e => {
+      const form = String(e.detail || '');
+      if (/^[a-z_]{1,30}$/.test(form) && allowed() && active) {
+        tag('event', 'generate_lead', { send_to: id, page_location: location.origin + location.pathname, form });
+      }
+    });
   }
 
   const ui = document.createElement('aside');

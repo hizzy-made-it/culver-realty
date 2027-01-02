@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { ArrowRight, Phone } from "lucide-react";
+import { ArrowDown, ArrowRight, Phone } from "lucide-react";
 import { Page, Reveal, StaggerGroup, StaggerItem } from "../components/motion";
 import Seo from "../components/site/Seo";
 import PageHero from "../components/site/PageHero";
@@ -48,9 +48,14 @@ export default function CityManagement() {
                 size="md"
                 testid={`city-hero-${city.slug}`}
             >
-                <a href={BRAND.phoneHref} className="btn-sheen inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-gold text-navy text-sm font-semibold tracking-wider uppercase hover:bg-gold-hover transition-all min-h-[44px]">
-                    <Phone size={15} /> Call {BRAND.phone}
-                </a>
+                <div className="flex flex-col sm:flex-row gap-3">
+                    <a href={BRAND.phoneHref} className="btn-sheen inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-gold text-navy text-sm font-semibold tracking-wider uppercase hover:bg-gold-hover transition-all min-h-[44px]">
+                        <Phone size={15} /> Call {BRAND.phone}
+                    </a>
+                    <a href="#owner-inquiry" data-testid="city-hero-inquiry" className="inline-flex items-center justify-center gap-2 px-7 py-3.5 border border-bone/50 text-bone text-sm font-semibold tracking-wider uppercase hover:bg-bone hover:text-navy transition-all min-h-[44px]">
+                        Tell us about your property <ArrowDown size={15} />
+                    </a>
+                </div>
             </PageHero>
 
             <section className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-14 md:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10">
@@ -117,7 +122,7 @@ export default function CityManagement() {
                         </p>
                     </Reveal>
                     <Reveal className="lg:col-span-7" delay={0.1}>
-                        <div className="bg-white border border-navy/10 p-7 md:p-9 shadow-sm">
+                        <div id="owner-inquiry" className="scroll-mt-24 bg-white border border-navy/10 p-7 md:p-9 shadow-sm">
                             <InquiryForm
                                 type="management"
                                 title="Owner inquiry"
