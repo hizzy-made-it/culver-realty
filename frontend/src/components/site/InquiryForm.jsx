@@ -31,6 +31,8 @@ export default function InquiryForm({ type = "contact", listingId, listingAddres
         try {
             await api.post("/leads", { ...form, type, listing_id: listingId, listing_address: listingAddress });
             setSent(true);
+            // Counted by public/analytics.js when the visitor allowed analytics.
+            window.dispatchEvent(new CustomEvent("culver:inquiry-sent", { detail: type }));
         } catch (err) {
             toast.error(formatApiErrorDetail(err.response?.data?.detail));
         } finally {

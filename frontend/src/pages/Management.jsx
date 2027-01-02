@@ -1,11 +1,12 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, MapPin } from "lucide-react";
+import { ArrowDown, ArrowRight, MapPin, Phone } from "lucide-react";
 import { Page, Reveal, StaggerGroup, StaggerItem } from "../components/motion";
 import Seo from "../components/site/Seo";
 import PageHero from "../components/site/PageHero";
 import InquiryForm from "../components/site/InquiryForm";
 import ServiceSteps from "../components/site/ServiceSteps";
 import FaqList from "../components/site/FaqList";
+import { BRAND } from "../lib/site";
 import MANAGEMENT from "../content/management.json";
 import CITIES from "../content/cities.json";
 
@@ -28,7 +29,16 @@ export default function Management() {
                 poster="/api/uploads/seed/video/management-towers-poster.jpg"
                 alt="Aerial view of beachfront condominium towers in Daytona Beach"
                 testid="management-hero"
-            />
+            >
+                <div className="flex flex-col sm:flex-row gap-3">
+                    <a href="#owner-inquiry" data-testid="management-hero-inquiry" className="btn-sheen inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-gold text-navy text-sm font-semibold tracking-wider uppercase hover:bg-gold-hover transition-all min-h-[44px]">
+                        Tell us about your property <ArrowDown size={15} />
+                    </a>
+                    <a href={BRAND.phoneHref} data-testid="management-hero-call" className="inline-flex items-center justify-center gap-2 px-7 py-3.5 border border-bone/50 text-bone text-sm font-semibold tracking-wider uppercase hover:bg-bone hover:text-navy transition-all min-h-[44px]">
+                        <Phone size={15} /> Call {BRAND.phone}
+                    </a>
+                </div>
+            </PageHero>
 
             {MANAGEMENT.sections.map((s, i) => (
                 <ServiceSteps key={s.id} section={s} tone={i % 2 ? "dark" : "light"} />
@@ -83,7 +93,7 @@ export default function Management() {
                         </div>
                     </Reveal>
                     <Reveal className="lg:col-span-7" delay={0.1}>
-                        <div className="bg-white border border-navy/10 p-7 md:p-9 shadow-sm">
+                        <div id="owner-inquiry" className="scroll-mt-24 bg-white border border-navy/10 p-7 md:p-9 shadow-sm">
                             <InquiryForm
                                 type="management"
                                 title="Owner inquiry"
