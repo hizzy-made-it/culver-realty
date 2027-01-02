@@ -49,7 +49,7 @@
     ],
     "guide": {
       "heading": "Renting out a home in Daytona Beach? Register it with the city",
-      "intro": "Daytona Beach requires owners with fewer than five rental units to register each long-term rental every year. The city counts a lease of six months and a day or longer as long-term.",
+      "intro": "Daytona Beach requires long-term rentals on properties with one to four rental units to be registered every year. The city counts a lease of six months and a day or longer as long-term.",
       "items": [
         {
           "label": "First year:",
@@ -69,7 +69,7 @@
         },
         {
           "label": "A way to save:",
-          "text": "if you choose the city’s voluntary inspection and the home passes, the city waives the next year’s registration fees."
+          "text": "the city’s inspection is optional and costs $50 for each unit. If the home passes, the city waives the next year’s registration fees."
         }
       ],
       "exempt": "Homes rented through Section 8 or the Housing Authority don’t have to register.",
