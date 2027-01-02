@@ -82,6 +82,32 @@ export default function CityManagement() {
                 </StaggerGroup>
             </section>
 
+            {city.guide && (
+                <section className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 pb-14 md:pb-20" data-testid="city-guide">
+                    <Reveal className="max-w-3xl">
+                        <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl tracking-tight font-medium text-navy">
+                            {city.guide.heading}
+                        </h2>
+                        <p className="text-base text-slate-600 leading-relaxed mt-5">{city.guide.intro}</p>
+                        <ul className="mt-5 space-y-3 list-disc pl-5 marker:text-gold">
+                            {city.guide.items.map((it) => (
+                                <li key={it.label} className="text-base text-slate-600 leading-relaxed">
+                                    <strong className="font-semibold text-navy">{it.label}</strong> {it.text}
+                                </li>
+                            ))}
+                        </ul>
+                        <p className="text-base text-slate-600 leading-relaxed mt-5">{city.guide.exempt}</p>
+                        <p className="text-sm text-slate-600 leading-relaxed mt-4">
+                            {city.guide.note[0]}
+                            <a href={city.guide.url} target="_blank" rel="noreferrer" className="text-navy font-semibold underline decoration-gold underline-offset-4 hover:text-gold">
+                                {city.guide.note[1]}
+                            </a>
+                            {city.guide.note[2]}
+                        </p>
+                    </Reveal>
+                </section>
+            )}
+
             {rentals.length > 0 && (
                 <section className="bg-sand-200 py-14 md:py-20" data-testid="city-rentals">
                     <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
