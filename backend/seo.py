@@ -305,6 +305,7 @@ for _c in CITIES:
         "trail": [("Property Management", "/management"), (_c["name"], _path)],
         "intro": [_c["answer"]],
         "local": (f'Local management in {_c["name"]}', _c.get("local", [])),
+        "guide": _c.get("guide"),
         "sections": [(b["heading"], b["intro"], f'/management#{b["id"]}') for b in MANAGEMENT.get("sections", [])],
         "listings": [{"listing_type": "rent", "status": "live", "city": _c["name"], "limit": 6,
                       "heading": f'Current rentals in {_c["name"]}'}],
@@ -604,6 +605,11 @@ def page_body(path: str, page: dict, props: list) -> str:
     if page.get("local"):
         h, paras = page["local"]
         out.append(f"<section><h2>{e(h)}</h2>" + "".join(f"<p>{e(x)}</p>" for x in paras) + "</section>")
+    if page.get("guide"):
+        g = page["guide"]
+        items = "".join(f'<li><strong>{e(it["label"])}</strong> {e(it["text"])}</li>' for it in g["items"])
+        out.append(f'<section><h2>{e(g["heading"])}</h2><p>{e(g["intro"])}</p><ul>{items}</ul><p>{e(g["exempt"])}</p>'
+                   f'<p>{e(g["note"][0])}<a href="{e(g["url"])}">{e(g["note"][1])}</a>{e(g["note"][2])}</p></section>')
     for blk in page.get("blocks", []):
         steps = "".join(f'<li><h3>{e(st["title"])}</h3><p>{e(st["text"])}</p></li>' for st in blk.get("steps", []))
         out.append(f'<section id="{e(blk["id"])}"><h2>{e(blk["heading"])}</h2><p>{e(blk.get("intro", ""))}</p><ol>{steps}</ol></section>')
@@ -831,7 +837,7 @@ STATIC_PAGE_LASTMOD = {
     "/faq": "2026-12-14",
     "/contact": "2026-12-22",
     "/property-management/ormond-beach": "2026-12-22",
-    "/property-management/daytona-beach": "2026-10-30",
+    "/property-management/daytona-beach": "2027-01-01",
     "/property-management/holly-hill": "2026-10-30",
     "/property-management/palm-coast": "2026-10-30",
 }
@@ -883,6 +889,10 @@ async def llms_full_txt(db) -> str:
         out += [f"## {p['h1']}", f"URL: {SITE}{path}", ""] + p.get("intro", [])
         if p.get("local"):
             out += ["", f"### {p['local'][0]}"] + p["local"][1]
+        if p.get("guide"):
+            g = p["guide"]
+            out += ["", f"### {g['heading']}", g["intro"]] + [f"- {it['label']} {it['text']}" for it in g["items"]]
+            out += [g["exempt"], "".join(g["note"]) + f" {g['url']}"]
         for blk in p.get("blocks", []):
             out += ["", f"### {blk['heading']}", blk.get("intro", "")]
             out += [f"{i + 1}. {st['title']}: {st['text']}" for i, st in enumerate(blk.get("steps", []))]

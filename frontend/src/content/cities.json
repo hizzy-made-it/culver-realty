@@ -47,6 +47,39 @@
     "local": [
       "Daytona Beach sits just south of Ormond Beach in Volusia County, and the same team that manages our Ormond Beach rentals cares for Daytona Beach homes: the same screening, the same maintenance line, and the same owner statements."
     ],
+    "guide": {
+      "heading": "Renting out a home in Daytona Beach? Register it with the city",
+      "intro": "Daytona Beach requires long-term rentals on properties with one to four rental units to be registered every year. The city’s program page describes long-term as six months and a day or longer. If your lease is shorter, ask the city whether you need to register.",
+      "items": [
+        {
+          "label": "First year:",
+          "text": "a $40 application fee and $50 for each unit."
+        },
+        {
+          "label": "Every year after:",
+          "text": "$75 for each unit, renewed before September 30. Renewing late adds $50."
+        },
+        {
+          "label": "You’ll also need:",
+          "text": "a city business tax receipt and a contact who can be reached 24 hours a day."
+        },
+        {
+          "label": "Homestead:",
+          "text": "the home can’t be claimed as your homestead while it’s a registered rental."
+        },
+        {
+          "label": "A way to save:",
+          "text": "the city’s inspection is optional and costs $50 for each unit. If the home passes, the city waives the next year’s registration fees."
+        }
+      ],
+      "exempt": "Homes rented through Section 8 or the Housing Authority don’t have to register.",
+      "note": [
+        "Fees and dates can change, so check the city’s ",
+        "Rental Property Program page",
+        " before you file. These were current on January 1, 2027."
+      ],
+      "url": "https://www.daytonabeach.gov/266/Rental-Property-Program"
+    },
     "faqs": [
       {
         "q": "Does Culver Realty manage rental properties in Daytona Beach?",
